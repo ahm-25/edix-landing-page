@@ -1,9 +1,10 @@
 <template>
   <div class="min-h-screen flex flex-col font-sans">
     <ScrollProgress />
+    <MotionCursor />
     <Navbar />
     
-    <main class="flex-grow pt-24">
+    <main class="flex-grow">
       <HeroSection />
       <CapabilitiesStrip />
       <ServicesSection />

@@ -10,7 +10,7 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   googleFonts: {
     families: {
-      'Cairo': [400, 500, 600, 700],
+      'Cairo': [400, 500, 600, 700, 800, 900],
       'IBM Plex Sans Arabic': [400, 500, 600, 700],
     },
     display: 'swap'

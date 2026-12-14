@@ -42,4 +42,12 @@
   .text-gradient {
     @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-navy via-primary-blue to-primary-navy bg-[length:200%_auto] animate-[pulse-slow_4s_ease-in-out_infinite];
   }
+
+  .tilt-spotlight {
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(23, 105, 255, 0.09),
+      transparent 65%
+    );
+  }
 }

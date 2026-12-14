@@ -37,8 +37,11 @@ const resolveIcon = (iconName: string) => {
   <section id="process" ref="root" class="py-24 bg-white overflow-hidden">
     <div class="container mx-auto px-4 md:px-8">
       <SectionHeading
+        eyebrow="طريقة العمل"
         title="كيف نحول الفكرة إلى منتج؟"
-        class="text-right mb-20"
+        subtitle="أربع مراحل واضحة، وتواصل مستمر معك في كل خطوة."
+        centered
+        class="!mb-20"
       />
 
       <div class="relative">
@@ -47,30 +50,30 @@ const resolveIcon = (iconName: string) => {
           <div class="process-line h-full w-full origin-right bg-gradient-to-l from-primary-blue to-blue-300"></div>
         </div>
 
-        <div class="process-steps flex flex-col md:flex-row gap-12 md:gap-4 relative z-10">
+        <div class="process-steps flex flex-col md:flex-row gap-8 md:gap-4 relative z-10">
           <div
             v-for="(step, index) in siteConfig.process"
             :key="step.title"
-            class="process-step flex-1 flex flex-row md:flex-col items-start md:items-center text-right md:text-center group"
+            class="process-step flex-1 flex flex-row md:flex-col items-start md:items-center text-right md:text-center group relative p-4 md:p-5 rounded-3xl transition-colors duration-300 hover:bg-background-alt/70"
           >
 
             <!-- Icon & Number Circle -->
-            <div class="process-icon relative w-14 h-14 shrink-0 bg-white border-2 border-primary-light rounded-full flex items-center justify-center text-primary-blue mb-0 md:mb-6 ml-6 md:ml-0 group-hover:border-primary-blue group-hover:bg-primary-blue group-hover:text-white transition-all duration-300 shadow-sm z-10">
+            <div class="process-icon relative w-14 h-14 shrink-0 bg-white border-2 border-primary-light shadow-[0_0_0_8px_#fff,0_4px_14px_rgba(23,105,255,0.08)] rounded-full flex items-center justify-center text-primary-blue mb-0 md:mb-6 ml-5 md:ml-0 group-hover:border-primary-blue group-hover:bg-primary-blue group-hover:text-white transition-all duration-300 z-10">
               <component :is="resolveIcon(step.icon)" class="w-6 h-6" />
               <!-- Number badge -->
-              <div class="absolute -top-2 -right-2 w-6 h-6 bg-white border border-gray-100 rounded-full flex items-center justify-center text-[10px] font-bold text-gray-400 group-hover:text-primary-navy shadow-sm">
+              <div class="absolute -top-2 -right-2 w-7 h-7 bg-primary-navy rounded-full flex items-center justify-center text-[10px] font-bold text-white shadow-sm ring-2 ring-white">
                 {{ step.number }}
               </div>
             </div>
 
             <!-- Content -->
             <div>
-              <h4 class="text-xl font-bold text-primary-navy mb-2">{{ step.title }}</h4>
+              <h4 class="text-xl font-bold text-primary-navy mb-2 group-hover:text-primary-blue transition-colors duration-300">{{ step.title }}</h4>
               <p class="text-gray-500 text-sm md:text-base leading-relaxed">{{ step.description }}</p>
             </div>
 
             <!-- Mobile Connecting Line -->
-            <div v-if="index !== siteConfig.process.length - 1" class="md:hidden absolute right-7 w-[2px] h-[calc(100%-3rem)] top-14 bg-gray-100 -z-10"></div>
+            <div v-if="index !== siteConfig.process.length - 1" class="md:hidden absolute right-11 w-[2px] h-[calc(100%-2.5rem)] top-16 bg-gray-100 -z-10"></div>
           </div>
         </div>
       </div>
